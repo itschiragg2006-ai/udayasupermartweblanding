@@ -1,0 +1,776 @@
+/* =========================================================
+   UDAYA SUPER MART — STYLESHEET
+   Design system:
+   - Main colour: Fresh Grocery Green (#1b6b3a)
+   - Accent colour: Signboard Red (#d32f2f)
+   - Background: Warm Off-White (#f9f9f6)
+   - Font: Poppins
+   ========================================================= */
+
+/* 1. CSS CUSTOM PROPERTIES (VARIABLES)
+   Defining colours and spacing in :root makes the theme
+   easy to read and update from one place. */
+:root {
+  --green-main: #1b6b3a;
+  --green-dark: #13502b;
+  --green-soft: #e8f4ec;
+  --red-accent: #d32f2f;
+  --red-dark: #b71c1c;
+  --red-soft: #fdecec;
+  --bg-page: #f9f9f6;
+  --bg-card: #ffffff;
+  --text-main: #1f2922;
+  --text-muted: #526056;
+  --border-light: #e2e8e3;
+  --shadow-sm: 0 4px 14px rgba(27, 107, 58, 0.06);
+  --shadow-md: 0 10px 28px rgba(27, 107, 58, 0.12);
+  --radius: 14px;
+  --nav-height: 70px;
+}
+
+/* 2. BASE RESET & TYPOGRAPHY */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Smooth scrolling when clicking navbar anchor links */
+  scroll-behavior: smooth;
+  /* Offsets anchor jumps so the sticky navbar doesn't cover section headings */
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Reusable centered container with comfortable side padding */
+.container {
+  width: min(1120px, 92%);
+  margin-inline: auto;
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red-accent);
+  margin-bottom: 0.5rem;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 2.75rem;
+}
+
+.section-header h2,
+.about-text h2,
+.order-info h2 {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  line-height: 1.25;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+}
+
+/* 3. BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--green-main);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(27, 107, 58, 0.22);
+}
+
+.btn-primary:hover {
+  background-color: var(--green-dark);
+  box-shadow: 0 8px 20px rgba(27, 107, 58, 0.3);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--green-main);
+  border-color: var(--green-main);
+}
+
+.btn-secondary:hover {
+  background-color: var(--green-soft);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* 4. STICKY NAVBAR (Flexbox) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background-color: rgba(249, 249, 246, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Text-only brand with a subtle red underline accent like the shop signboard */
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--green-main);
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.brand-name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36%;
+  height: 3px;
+  background-color: var(--red-accent);
+  border-radius: 2px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--green-main);
+}
+
+/* Hamburger button (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.hamburger-bar {
+  width: 24px;
+  height: 2.5px;
+  background-color: var(--green-main);
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+
+/* 5. HERO SECTION (CSS Grid) */
+.hero {
+  padding: 4.5rem 0 4rem;
+  background: linear-gradient(135deg, var(--green-soft) 0%, var(--bg-page) 65%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.rating-pill .star {
+  color: var(--red-accent);
+  font-size: 1rem;
+}
+
+.rating-pill strong {
+  color: var(--text-main);
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.15;
+  color: var(--green-dark);
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Store quick-info card on the right of the hero */
+.hero-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Red signboard accent stripe along the top of the card */
+.hero-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--green-main) 65%, var(--red-accent) 65%);
+}
+
+.hero-card-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red-accent);
+  margin-bottom: 0.25rem;
+}
+
+.hero-card-title {
+  font-size: 1.35rem;
+  color: var(--green-main);
+  margin-bottom: 1.25rem;
+}
+
+.hero-card-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.hero-card-list li {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-card-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-key {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.info-val {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.info-val a {
+  color: var(--green-main);
+  font-weight: 600;
+}
+
+.info-val a:hover {
+  text-decoration: underline;
+}
+
+/* 6. ABOUT SECTION */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.highlight-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.highlight-box-wide {
+  grid-column: 1 / -1;
+  background-color: var(--green-main);
+  color: #ffffff;
+  border-color: var(--green-main);
+}
+
+.highlight-number {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--green-main);
+}
+
+.highlight-box-wide .highlight-number {
+  color: #ffffff;
+}
+
+.highlight-label {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.highlight-box-wide .highlight-label {
+  color: #e0f2e6;
+}
+
+/* 7. PRODUCT CARDS SECTION (CSS Grid) */
+.products-section {
+  background-color: #f2f5f2;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+/* Hover lift effect on product cards */
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--green-main);
+}
+
+.product-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--green-soft);
+  color: var(--green-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.product-icon-accent {
+  background-color: var(--red-soft);
+  color: var(--red-accent);
+}
+
+.product-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.product-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-main);
+}
+
+.product-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* 8. ORDER FORM SECTION */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.order-info p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.order-note a {
+  color: var(--green-main);
+  font-weight: 600;
+}
+
+.order-note a:hover {
+  text-decoration: underline;
+}
+
+.order-form {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--border-light);
+  border-radius: 10px;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--green-main);
+  box-shadow: 0 0 0 3px rgba(27, 107, 58, 0.14);
+}
+
+.form-feedback {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--red-accent);
+  min-height: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+/* 9. REVIEWS SECTION (CSS Grid) */
+.reviews-section {
+  background-color: var(--green-soft);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.reviews-summary {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.review-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.review-quote {
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+
+.review-author {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--green-main);
+}
+
+/* 10. CONTACT SECTION */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.contact-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.contact-item h3 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red-accent);
+  margin-bottom: 0.3rem;
+}
+
+.contact-item p {
+  color: var(--text-main);
+  font-size: 0.98rem;
+}
+
+.contact-phone {
+  font-weight: 600;
+  color: var(--green-main);
+}
+
+.contact-phone:hover {
+  text-decoration: underline;
+}
+
+.map-wrapper {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  min-height: 320px;
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  display: block;
+}
+
+/* 11. FOOTER */
+.site-footer {
+  background-color: var(--green-dark);
+  color: #e8f4ec;
+  padding: 2.5rem 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.footer-address {
+  font-size: 0.88rem;
+  color: #cfe6d7;
+  max-width: 480px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* 12. FLOATING CALL BUTTON */
+.floating-call-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--red-accent);
+  color: #ffffff;
+  padding: 0.85rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 22px rgba(211, 47, 47, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-call-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.floating-call-btn:hover {
+  background-color: var(--red-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(183, 28, 28, 0.42);
+}
+
+/* =========================================================
+   13. RESPONSIVE BREAKPOINTS
+   Adjusts grid columns and navigation for tablets & phones.
+   ========================================================= */
+@media (max-width: 960px) {
+  .hero-grid,
+  .about-layout,
+  .order-layout,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  /* Show hamburger button on small screens */
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Collapse nav links into a dropdown panel toggled by script.js */
+  .nav-links {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 4%;
+    gap: 1rem;
+    display: none;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-call-btn {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.75rem 1.15rem;
+  }
+}
